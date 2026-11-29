@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "crease-daily",
+  "post": {
+    "dir": "public",
+    "entrypoints": {
+      "default": {
+        "entry": "splash.html",
+        "inline": true,
+        "height": "regular",
+        "styles": {
+          "backgroundColor": "#26453AFF"
+        }
+      },
+      "game": {
+        "entry": "game.html",
+        "styles": {
+          "backgroundColor": "#26453AFF"
+        }
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.js"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true,
+      "scope": "user",
+      "asUser": ["SUBMIT_POST", "SUBMIT_COMMENT", "SUBSCRIBE_TO_SUBREDDIT"]
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Crease: post today’s sheet",
+        "description": "Creates today’s Crease puzzle post if it is not there yet.",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/daily"
+      }
+    ]
+  },
+  "scheduler": {
+    "tasks": {
+      "daily-sheet": {
+        "endpoint": "/internal/scheduler/daily",
+        "cron": "1 0 * * *"
+      }
+    }
+  },
+  "triggers": {
+    "onAppInstall": "/internal/on/app/install"
+  },
+  "marketingAssets": {
+    "icon": "assets/icon.png"
+  },
+  "scripts": {
+    "dev": "npm run watch"
+  }
+}

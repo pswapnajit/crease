@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover"
+    >
+    <title>Crease</title>
+    <link
+      rel="preload"
+      href="fonts/fraunces-600.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link rel="stylesheet" href="style.css">
+    <link rel="modulepreload" href="game.js">
+  </head>
+  <body class="game">
+    <canvas
+      id="board"
+      aria-label="Folding board: drag the paper to fold it"
+    ></canvas>
+
+    <header id="hud">
+      <div class="id">
+        <button type="button" id="menu" class="icon" aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+        </button>
+        <div>
+          <h1 id="title">Crease</h1>
+          <p id="sub">Loading today’s sheet…</p>
+          <p class="meter">
+            <span><b id="folds">0</b> <span id="foldword">folds</span></span
+            ><span id="par"></span><span id="dots" class="dots"></span
+            ><span id="clock" class="clock"></span>
+          </p>
+        </div>
+      </div>
+      <button
+        type="button"
+        id="card"
+        class="card"
+        aria-label="Target shape. Tap to toggle the outline on the board."
+      >
+        <canvas id="cardc"></canvas><span id="cardlabel">Make this</span>
+      </button>
+    </header>
+
+    <nav id="bar">
+      <div class="group">
+        <button type="button" id="undo" class="pill" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 14 4 9l5-5" />
+            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+          </svg
+          >Undo
+        </button>
+        <button type="button" id="restart" class="pill" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg
+          >Restart
+        </button>
+        <button type="button" id="hint" class="pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"
+            />
+          </svg
+          >Hint
+        </button>
+        <button type="button" id="post" class="pill primary" hidden disabled>
+          Post puzzle
+        </button>
+      </div>
+      <div class="group">
+        <button type="button" id="sound" class="icon" aria-label="Sound on">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4z" />
+            <path
+              class="wave"
+              d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"
+            />
+            <path class="x" d="m16 9 6 6m0-6-6 6" />
+          </svg>
+        </button>
+        <button type="button" id="help" class="icon" aria-label="How to play">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5" />
+            <path d="M12 17.6v.01" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <section id="intro" class="sheet" aria-label="How to play">
+      <div class="paper">
+        <canvas id="demo"></canvas>
+        <h2>Fold the sheet to match the shape.</h2>
+        <ol class="steps">
+          <li>
+            <span
+              ><b>Drag</b>
+              any part of the paper. It folds along the nearest crease and flips
+              to show its cream back.</span
+            >
+          </li>
+          <li>
+            <span
+              ><b>Match</b>
+              the shape on the card, colours included. The dashed outline shows
+              where it goes.</span
+            >
+          </li>
+          <li>
+            <span
+              ><b>Fewer folds, more stars.</b>
+              Par is the fewest folds possible. A new sheet arrives every
+              day.</span
+            >
+          </li>
+        </ol>
+        <button type="button" class="pill primary wide" data-close>
+          Start folding
+        </button>
+      </div>
+    </section>
+
+    <section id="results" class="sheet" aria-label="Results">
+      <div class="paper">
+        <p id="r-title" class="kicker"></p>
+        <div id="r-stars" class="stars"></div>
+        <p id="r-line" class="line"></p>
+        <div id="r-badges" class="badges"></div>
+        <p id="r-streak" class="streak" hidden></p>
+        <div class="actions">
+          <button type="button" id="a-comment" class="pill primary">
+            Comment my result
+          </button>
+          <button type="button" id="a-share" class="pill">Share</button>
+          <button type="button" id="a-join" class="pill">Join</button>
+          <button type="button" id="a-login" class="pill primary" hidden>
+            Log in to save your streak
+          </button>
+        </div>
+        <div id="r-dist" class="dist"></div>
+        <div id="r-top" class="top"></div>
+        <div class="actions secondary">
+          <button type="button" id="a-archive" class="pill">Past sheets</button>
+          <button type="button" id="a-studio" class="pill">
+            Make a puzzle
+          </button>
+          <button type="button" id="a-again" class="pill">
+            Practice again
+          </button>
+        </div>
+        <p id="r-next" class="next"></p>
+        <button type="button" class="close" data-close aria-label="Close">
+          ×
+        </button>
+      </div>
+    </section>
+
+    <section id="archive" class="sheet" aria-label="Past sheets">
+      <div class="paper">
+        <p class="kicker">The drawer</p>
+        <h2>Past sheets</h2>
+        <div id="arch-list" class="days"></div>
+        <button type="button" class="close" data-close aria-label="Close">
+          ×
+        </button>
+      </div>
+    </section>
+
+    <section id="menu-sheet" class="sheet" aria-label="Menu">
+      <div class="paper">
+        <p class="kicker">Crease</p>
+        <div class="menu">
+          <button type="button" id="m-today" class="row">
+            <b>Today’s sheet</b><span>The daily puzzle</span>
+          </button>
+          <button type="button" id="m-archive" class="row">
+            <b>Past sheets</b><span>Every daily so far, with your stars</span>
+          </button>
+          <button type="button" id="m-studio" class="row">
+            <b>Make a puzzle</b
+            ><span>Fold anything and post it for the community</span>
+          </button>
+          <button type="button" id="m-help" class="row">
+            <b>How to play</b><span>Thirty seconds, promise</span>
+          </button>
+        </div>
+        <button type="button" class="close" data-close aria-label="Close">
+          ×
+        </button>
+      </div>
+    </section>
+
+    <section id="publish" class="sheet" aria-label="Post your puzzle">
+      <div class="paper">
+        <p class="kicker">Studio</p>
+        <h2>Post your fold</h2>
+        <canvas id="pub-prev" class="prev"></canvas>
+        <p class="muted">
+          <span id="pub-folds"></span>
+          · players try to match it in as few folds as you used, or fewer.
+        </p>
+        <label class="field"
+          >Name it<input
+            id="pub-name"
+            maxlength="32"
+            placeholder="Paper boat, Lighthouse, Duck…"
+            autocomplete="off"
+          ></label
+        >
+        <button type="button" id="pub-go" class="pill primary wide">
+          Post to the community
+        </button>
+        <p class="fine">
+          Creates a new post on your account with this name in the title.
+        </p>
+        <button type="button" class="close" data-close aria-label="Close">
+          ×
+        </button>
+      </div>
+    </section>
+
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
