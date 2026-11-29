@@ -29,7 +29,7 @@ It takes about a minute. Undo and Restart are free. A hint shows the next fold o
 
 ## Daily content
 
-There are 60 hand-picked, hand-named daily sheets, from *Dog-ear* and *Flag* to *Paper plane* and *Lighthouse*. That covers two months before the first repeat. Difficulty follows a weekly rhythm: quick 2-fold Mondays up to 5-fold Saturdays. Every par is **proven minimal**: `tools/verify.ts` searches every shorter fold sequence and finds none.
+There are 60 hand-picked, hand-named daily sheets, from _Dog-ear_ and _Flag_ to _Paper plane_ and _Lighthouse_. That covers two months before the first repeat. Difficulty follows a weekly rhythm: quick 2-fold Mondays up to 5-fold Saturdays. Every par is **proven minimal**: `tools/verify.ts` searches every shorter fold sequence and finds none.
 
 Community puzzles add an unlimited second stream.
 
@@ -47,13 +47,13 @@ Community puzzles add an unlimited second stream.
 
 ## Built with Devvit Web
 
-| Piece | Where |
-| --- | --- |
-| Inline launch card | `public/splash.html`, `src/client/splash.ts` |
-| Expanded game | `public/game.html`, `src/client/game.ts`, `render.ts`, `audio.ts` |
-| Server (Node `http` + Redis + Reddit API) | `src/server/server.ts`, `router.ts`, `logic.ts` |
-| Daily sheets | `src/server/puzzles.ts` |
-| Scheduler, menu item, install trigger | `devvit.json` |
+| Piece                                     | Where                                                             |
+| ----------------------------------------- | ----------------------------------------------------------------- |
+| Inline launch card                        | `public/splash.html`, `src/client/splash.ts`                      |
+| Expanded game                             | `public/game.html`, `src/client/game.ts`, `render.ts`, `audio.ts` |
+| Server (Node `http` + Redis + Reddit API) | `src/server/server.ts`, `router.ts`, `logic.ts`                   |
+| Daily sheets                              | `src/server/puzzles.ts`                                           |
+| Scheduler, menu item, install trigger     | `devvit.json`                                                     |
 
 The server stores everything in Redis: per-puzzle stats and histograms, sorted-set leaderboards, per-user results, streaks, hint counts and community puzzles. It posts as the user only when the user asks: commenting their result or posting a Studio puzzle.
 
