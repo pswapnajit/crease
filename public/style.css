@@ -326,11 +326,17 @@ h1 {
   justify-content: center;
   background: rgba(10, 22, 17, 0);
   pointer-events: none;
-  transition: background 0.3s;
+  visibility: hidden;
+  /* stay visible while the paper slides away, then hide for good */
+  transition:
+    background 0.3s,
+    visibility 0s linear 0.45s;
 }
 .sheet.open {
   background: rgba(10, 22, 17, 0.45);
   pointer-events: auto;
+  visibility: visible;
+  transition: background 0.3s;
 }
 .paper {
   position: relative;
@@ -343,7 +349,7 @@ h1 {
   border-radius: 22px 22px 0 0;
   padding: 26px 22px max(22px, env(safe-area-inset-bottom));
   box-shadow: 0 -10px 40px rgba(6, 20, 14, 0.35);
-  transform: translateY(105%);
+  transform: translateY(calc(100% + 100vh));
   transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
   background-image: radial-gradient(
     rgba(150, 120, 80, 0.07) 1px,
