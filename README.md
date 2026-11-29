@@ -5,7 +5,11 @@
 - **Play:** [r/creasedaily_dev2](https://www.reddit.com/r/creasedaily_dev2/) (playtest subreddit)
 - **App:** [developers.reddit.com/apps/creasedaily](https://developers.reddit.com/apps/creasedaily)
 
-![Crease icon](assets/icon.png)
+![Folding the daily sheet](media/thumb-fold.png)
+
+![Results: stars, streak, histogram and leaderboard](media/thumb-results.png)
+
+Demo video (39 s): [media/crease-demo.mp4](media/crease-demo.mp4)
 
 ## How to play
 
